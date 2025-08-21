@@ -14,14 +14,20 @@
 {%- endif %}
 {%- endmacro rel -%}
 
-{%- macro get(url, bu="") -%}
+{%- macro get(url, bu="", cachebust=false) -%}
 {%- if url is starting_with("@") %}
-  {{- get_url(path=url) }}
+  {{- get_url(path=url, cachebust=cachebust) }}
 {%- elif url is starting_with("$BASE_URL") %}
   {%- if bu == "" %}{% set bu = get_url(path=``, lang=lang) %}{% endif %}
   {{- bu | safe }}{{ url | trim_start_matches(pat="$BASE_URL") | safe }}
-{%- else %}
+{%- elif url is starting_with("http://") or url is starting_with("https://") or url is starting_with("data:") %}
+  {# External or data URLs should be returned unchanged #}
   {{- url | safe }}
+{%- else %}
+  {# Treat other values as local paths and resolve them via get_url so that
+     relative asset paths (e.g. "icons/avatar.jpg") and absolute site paths
+     (e.g. "/images/foo.png") are handled correctly. #}
+  {{- get_url(path=url, cachebust=cachebust) }}
 {%- endif %}
 {%- endmacro get -%}
 
