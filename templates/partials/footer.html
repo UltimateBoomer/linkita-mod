@@ -32,12 +32,16 @@
   {{ copyright | markdown(inline=true) | safe }}
   </div>
   <div class="flex basis-full lg:basis-1/2 lg:justify-end">
-    <span class="mr-6 lg:ml-6">
-      <a class="link" href="https://www.getzola.org/" target="_blank">{{
-        m_i18n::tr(key=`footer_powered_by`, lk=g_lang_k, d=g_trans_d) }}</a>
-    </span>
-    <a class="link" href="https://www.getzola.org/themes/linkita/" target="_blank">&#9998; {{
-      m_i18n::tr(key=`footer_theme_name`, lk=g_lang_k, d=g_trans_d) }}</a>
+    {%- if config.extra.footer.right_text %}
+      {{ config.extra.footer.right_text | markdown(inline=true) | safe }}
+    {%- else %}
+      <span class="mr-6 lg:ml-6">
+        <a class="link" href="https://www.getzola.org/" target="_blank">{{
+          m_i18n::tr(key=`footer_powered_by`, lk=g_lang_k, d=g_trans_d) }}</a>
+      </span>
+      <a class="link" href="https://www.getzola.org/themes/linkita/" target="_blank">&#9998; {{
+        m_i18n::tr(key=`footer_theme_name`, lk=g_lang_k, d=g_trans_d) }}</a>
+    {%- endif %}
   </div>
   <!-- Begin Footer inject -->
   {% include "injects/footer.html" ignore missing %}
