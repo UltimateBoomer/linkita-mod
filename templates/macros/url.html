@@ -20,7 +20,7 @@
 {%- elif url is starting_with("$BASE_URL") %}
   {%- if bu == "" %}{% set bu = get_url(path=``, lang=lang) %}{% endif %}
   {{- bu | safe }}{{ url | trim_start_matches(pat="$BASE_URL") | safe }}
-{%- elif url is starting_with("http://") or url is starting_with("https://") or url is starting_with("data:") %}
+{%- elif url is starting_with("http://") or url is starting_with("https://") or url is starting_with("data:") or url is starting_with("mailto:") %}
   {# External or data URLs should be returned unchanged #}
   {{- url | safe }}
 {%- else %}
