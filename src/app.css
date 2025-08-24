@@ -3,7 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-
   html,
   body {
     @apply h-full;
@@ -110,7 +109,7 @@
   }
 
   .blur-header {
-    @apply bg-black/10 backdrop-blur dark:bg-white/10;
+    @apply backdrop-blur-md;
   }
 
   .block-bg {
